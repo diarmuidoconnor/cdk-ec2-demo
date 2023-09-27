@@ -5,11 +5,13 @@ import * as ec2 from "aws-cdk-lib/aws-ec2";
 export class CdkDemoStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
-    
+
     const defaultVpc = ec2.Vpc.fromLookup(this, "VPC", { isDefault: true });
+    
     
     const ec2Instance = new ec2.Instance(this, "ec2-instance", {
       vpc: defaultVpc,
+      // securityGroup: serverSG,
       instanceType: ec2.InstanceType.of(
         ec2.InstanceClass.BURSTABLE2,
         ec2.InstanceSize.MICRO
@@ -29,6 +31,6 @@ export class CdkDemoStack extends cdk.Stack {
       //   ec2.Port.tcp(22),
       //   "allow SSH access from anywhere"
       //   );
-    }
+      
   }
-  
+}
