@@ -26,7 +26,13 @@ export class CdkDemoStack extends cdk.Stack {
       ec2.Peer.anyIpv4(),
       ec2.Port.tcp(80),
       "allow HTTP access from anywhere"
-      );
+      );    
+ 
+      // serverSG.addIngressRule(
+    //   ec2.Peer.anyIpv4(),
+    //   ec2.Port.tcp(22),
+    //   "allow SSH access from anywhere"
+    //   );
     
     const ec2Instance = new ec2.Instance(this, "ec2-instance", {
       vpc: defaultVpc,
@@ -44,5 +50,6 @@ export class CdkDemoStack extends cdk.Stack {
       new cdk.CfnOutput(this, 'EC2 Public DNS', {
         value: ec2Instance.instancePublicDnsName ,
       });
+
   }
 }
